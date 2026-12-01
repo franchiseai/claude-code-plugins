@@ -1,0 +1,10 @@
+{
+  "name": "roster-local-agent",
+  "version": "1.0.0",
+  "description": "Talk to Roster bots from Claude Code with the roster CLI and an agent token: ask, wait for the reply, read threads; never raw HTTP, never answer cards",
+  "author": {
+    "name": "bill0x2a",
+    "email": "bill@franchisesystems.ai"
+  },
+  "license": "MIT"
+}

@@ -16,9 +16,26 @@ Claude Code plugins for code quality and development workflows.
 /plugin install entity-graph@fsai
 /plugin install ux-flows@fsai
 /plugin install fsai-workflow-actions@fsai
+/plugin install roster-local-agent@fsai
 ```
 
 ## Plugins
+
+### roster-local-agent
+
+Talk to Roster bots from a Claude Code session with the `roster` CLI, as the person who issued its agent token (Roster decision 0054).
+
+**Setup (once, by the person):** in Roster, Me → Local agents → New local agent; then install the CLI and run `roster login` (see `docs/local-agents.md` in the Roster repo).
+
+**Usage:** Just ask Claude Code:
+
+- "Ask Reel to ping back"
+- "Send this brief to Helm and wait for the answer"
+- "What did Jimmy reply in that thread?"
+
+Claude uses `roster ask --wait` and `roster thread`, reads the exit code, tells you about approval cards instead of answering them, and never calls the Roster API directly.
+
+---
 
 ### code-cleanup
 
