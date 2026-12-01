@@ -23,7 +23,7 @@ Claude Code plugins for code quality and development workflows.
 
 ### roster-local-agent
 
-Talk to Roster bots from a Claude Code session with the `roster` CLI, as the person who issued its agent token (Roster decision 0053).
+Talk to Roster bots from a Claude Code session with the `roster` CLI, as the person who issued its agent token (Roster decision 0054).
 
 **Setup (once, by the person):** in Roster, Me → Local agents → New local agent; then install the CLI and run `roster login` (see `docs/local-agents.md` in the Roster repo).
 

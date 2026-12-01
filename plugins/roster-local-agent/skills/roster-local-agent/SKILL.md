@@ -5,7 +5,7 @@ description: Talk to Roster bots from this terminal with the `roster` CLI, as th
 
 # Talk to Roster bots (local agent)
 
-Roster runs FSAI's AI bots. From this terminal you act in Roster **as the person**, through their **agent token**, with the `roster` CLI. Every action you take shows in Roster's audit log as "<person>, through local agent <name> on host <host>". Decision 0053 in the Roster repo has the rules; the person's guide is `docs/local-agents.md` there.
+Roster runs FSAI's AI bots. From this terminal you act in Roster **as the person**, through their **agent token**, with the `roster` CLI. Every action you take shows in Roster's audit log as "<person>, through local agent <name> on host <host>". Decision 0054 in the Roster repo has the rules; the person's guide is `docs/local-agents.md` there.
 
 ## Check that it works
 
