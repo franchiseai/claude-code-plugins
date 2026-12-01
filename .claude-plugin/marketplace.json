@@ -94,6 +94,12 @@
       "source": "./fsai-workflow-actions",
       "description": "FSAI workflow actions and content generation tools",
       "version": "0.2.0"
+    },
+    {
+      "name": "roster-local-agent",
+      "source": "./plugins/roster-local-agent",
+      "description": "Talk to Roster bots from Claude Code with the roster CLI and an agent token: ask, wait for the reply, read threads; never raw HTTP, never answer cards",
+      "version": "1.0.0"
     }
   ]
 }
