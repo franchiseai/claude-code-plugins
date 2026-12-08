@@ -98,8 +98,8 @@
     {
       "name": "roster-local-agent",
       "source": "./plugins/roster-local-agent",
-      "description": "Talk to Roster bots from Claude Code with the roster CLI and an agent token: ask, wait for the reply, read threads; never raw HTTP, never answer cards",
-      "version": "1.0.0"
+      "description": "Talk to Roster bots from Claude Code with the roster CLI and an agent token: ask, wait for the reply, read threads, and manage Roster with a Manage token; never raw HTTP, never answer cards, never secret values",
+      "version": "1.1.0"
     }
   ]
 }

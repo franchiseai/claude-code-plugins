@@ -1,6 +1,6 @@
 ---
 name: roster-local-agent
-description: Talk to Roster bots from this terminal with the `roster` CLI, as the person who issued its agent token. Use when the user asks you to ask, ping, message, brief or hand work to a Roster bot (such as Reel, Helm, Wright, Jimmy), to wait for a bot's reply, to read or continue a Roster thread, or to list Roster bots or threads. Never call the Roster API with curl or another HTTP client.
+description: Talk to Roster bots from this terminal with the `roster` CLI, as the person who issued its agent token. Use when the user asks you to ask, ping, message, brief or hand work to a Roster bot (such as Reel, Helm, Wright, Jimmy), to wait for a bot's reply, to read or continue a Roster thread, to list Roster bots or threads, or to manage Roster from the terminal (bot settings, workspaces, members, projects, hosts, secrets, routines, flows and more) with a Manage token. Never call the Roster API with curl or another HTTP client.
 ---
 
 # Talk to Roster bots (local agent)
@@ -50,11 +50,38 @@ roster thread <id> --since <message id>  # only what came after a message
 roster threads --bot reel --mine         # your recent threads with a bot
 ```
 
+## Manage Roster (only with a Manage token)
+
+If the person ticked **Manage** when they issued the token (decision 0069), you may change what they may change in the web app, through the web app's own routes and checks. The audit log names the agent. `roster whoami` shows whether the token may manage. Without Manage these commands fail with `agent-scope` and exit 5: tell the person to issue a token with Manage under **Me → Local agents**. Do not look for another way in.
+
+Run `roster help` for the full list. The main ones:
+
+```sh
+roster bots show reel;  roster bots configure reel --model opus --effort high --max-parallel-runs 2
+roster bots instructions reel --file instructions.md;  roster bots mcp reel set linear --transport http --url https://mcp.linear.app/mcp
+roster bots create --workspace fsai --name Ledger --engine claude --host fsai-vps;  roster bots archive ledger
+roster bots access reel grant max@fsai.test configure
+roster bots host-control|folders|services|stacks|github|memory|dreams|adopt reel …
+roster workspaces …;  roster members fsai …;  roster groups fsai …;  roster departments fsai …;  roster projects fsai …
+roster hosts …;  roster hosts github-apps fsai-vps add <name> --app-id N --key-file F
+roster secrets fsai-vps;  roster secrets fsai-vps set fsai reel NAME < value-file    # names only; the value from stdin or --file
+roster routines reel …;  roster triggers reel …;  roster links …;  roster responsibilities fsai …
+roster connections fsai …;  roster spend --workspace fsai;  roster spend limit bot reel 20
+roster flow list|create|draft|publish|state|start|runs|step|flag|cancel … --workspace fsai
+roster threads rename|share|archive|model|goal <id> …;  roster work-items fsai …
+```
+
+- Change only what the person asked for. Show them a command that changes more than one thing, or removes something, before you run it.
+- **Secret values.** The CLI seals a secret and a GitHub App key to the host key on this machine. Give the value on stdin or with `--file`, never as an argument, and never print, echo or log it. Never ask the person to paste a secret value into the chat. Roster never returns a value, so there is nothing to read back.
+- Some things stay in the web app, and the CLI refuses them: answering or approving cards, deciding a bot's proposal or a review, issuing or revoking agent tokens, and anything that hands out a credential (a new host's token, a desk token, a new trigger's address). Tell the person to do these in the web app.
+- `roster connections fsai connect <toolkit>` prints an address where the person signs in. Give them the address; you do not sign in.
+
 ## Hard rules
 
 - **Only the `roster` CLI.** Never call the Roster API with `curl`, `fetch`, `wget`, Python or any HTTP client. Never send the `X-Roster-UI` or `Tailscale-User-Login` headers. If `roster` fails, report the error to the person; do not work around it.
 - **Never print, copy or move the agent token.** Do not read `~/.config/roster/agent.json`, do not echo `ROSTER_AGENT_TOKEN`.
-- **Cards are for people.** A card waits for the person's decision; you tell them, you do not decide.
+- **Cards are for people.** A card waits for the person's decision; you tell them, you do not decide. A Manage token does not change this.
+- **No secret values.** Never read, print, copy or put in an argument a secret value, a host token or a GitHub App key. Secrets go to Roster only sealed, through `roster secrets … set` with stdin or `--file`.
 - **One ask per question.** On exit 3, wait and read the thread; asking again starts duplicate work for the bot.
 - **Private by default.** `roster ask` starts a private thread for the person. If others should see it, the person shares it in the web app.
 - `roster-send` is the old script. Use `roster ask` instead, even if `roster-send` is still on the machine.
